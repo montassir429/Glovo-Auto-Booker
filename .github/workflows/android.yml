@@ -5,18 +5,16 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'GlovoAutoBooker_Project.zip'
+      - 'GlovoAutoBooker/**'
       - '.github/workflows/android.yml'
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Unzip project
-        run: unzip -o GlovoAutoBooker_Project.zip
 
       - name: Setup Java
         uses: actions/setup-java@v4
